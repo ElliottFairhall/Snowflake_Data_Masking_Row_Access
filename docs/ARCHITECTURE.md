@@ -1,6 +1,6 @@
 # Snowflake Data Masking and Row Access - Architecture and design rationale
 
-*Last updated: 2026-11-07 · commit 2edefc322*
+*Last updated: 2026-12-02 · commit c2f7a6232*
 
 ## 1. Purpose and scope
 
@@ -24,18 +24,9 @@ claim about that beyond the statement above.
 
 There are two separate ways to follow the tutorial, and they do not share objects.
 
-```mermaid
-graph LR
-    subgraph scripts["scripts/ path (SQL, SYSADMIN)"]
-        s0["00 setup - CREATE DATABASE"] -->|loads| t1[("MASKING_ANALYTICS, MASKING_HR, MASKING_SECURITY - Snowflake databases")]
-        t1 -->|defines policies on| p["01-08 scripts - masking, row access, tags"]
-    end
-    subgraph nb["notebook/ path (Snowflake Notebook, SQL cells)"]
-        n0["Section 1 setup - CREATE DATABASE, ROLE"] -->|loads| t2[("MASKING_TUTORIAL_DB - Snowflake database")]
-        t2 -->|tests policies with| r["Three tutorial roles - USE ROLE"]
-        r -->|ends with| c["Section 9 cleanup - DROP DATABASE, ROLE"]
-    end
-```
+![Architecture at a glance diagram](diagrams/architecture-at-a-glance.png)
+
+Diagram source: [architecture-at-a-glance.drawio](diagrams/architecture-at-a-glance.drawio)
 
 The scripts path teaches one policy per file against databases that carry a `MASKING_` prefix. The notebook path is a
 self-contained run: its own database and roles, a table that has policies attached, queries as three roles, and a

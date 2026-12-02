@@ -1,0 +1,52 @@
+<mxfile host="drawio-design">
+  <diagram id="page-1" name="Architecture at a glance">
+    <mxGraphModel grid="1" gridSize="10" background="#f9fafb">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="zone1" value="scripts/ path (SQL, SYSADMIN)" style="whiteSpace=wrap;html=1;fontSize=12;zone=1;dashed=1;verticalAlign=top;fontStyle=1;fontFamily=Inter;fillColor=#f1f5f9;strokeColor=#65758b;fontColor=#365c7d;" vertex="1" parent="1">
+          <mxGeometry x="20" y="0" width="200" height="540" as="geometry" />
+        </mxCell>
+        <mxCell id="zone2" value="notebook/ path (Snowflake Notebook, SQL cells)" style="whiteSpace=wrap;html=1;fontSize=12;zone=1;dashed=1;verticalAlign=top;fontStyle=1;fontFamily=Inter;fillColor=#f1f5f9;strokeColor=#65758b;fontColor=#365c7d;" vertex="1" parent="1">
+          <mxGeometry x="280" y="0" width="206.5" height="740" as="geometry" />
+        </mxCell>
+        <mxCell id="s0" value="00 setup - CREATE DATABASE" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="40" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" value="MASKING_ANALYTICS, MASKING_HR, MASKING_SECURITY - Snowflake databases" style="whiteSpace=wrap;html=1;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Inter;fillColor=#659eb9;strokeColor=#365c7d;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="40" y="235" width="160" height="90" as="geometry" />
+        </mxCell>
+        <mxCell id="p" value="01-08 scripts - masking, row access, tags" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="40" y="460" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="n0" value="Section 1 setup - CREATE DATABASE, ROLE" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="303.25" y="40" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" value="MASKING_TUTORIAL_DB - Snowflake database" style="whiteSpace=wrap;html=1;fontSize=12;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=10;fontFamily=Inter;fillColor=#659eb9;strokeColor=#365c7d;fontColor=#0f1729;" vertex="1" parent="1">
+          <mxGeometry x="300" y="240" width="166.5" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="r" value="Three tutorial roles - USE ROLE" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="303.25" y="460" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="Section 9 cleanup - DROP DATABASE, ROLE" style="whiteSpace=wrap;html=1;fontSize=12;rounded=1;fontFamily=Inter;fillColor=#365c7d;strokeColor=#365c7d;fontColor=#ffffff;absoluteArcSize=1;arcSize=24;" vertex="1" parent="1">
+          <mxGeometry x="303.25" y="660" width="160" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="edge-1" value="loads" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="s0" target="t1">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-2" value="defines policies on" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="t1" target="p">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-3" value="loads" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="n0" target="t2">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-4" value="tests policies with" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="t2" target="r">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+        <mxCell id="edge-5" value="ends with" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=11;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;fontFamily=Inter;fontColor=#0f1729;strokeColor=#65758b;labelBackgroundColor=#f9fafb;" edge="1" parent="1" source="r" target="c">
+          <mxGeometry relative="1" as="geometry" x="0" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
